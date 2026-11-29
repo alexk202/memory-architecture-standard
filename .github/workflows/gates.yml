@@ -1,0 +1,57 @@
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Version and item-count sync
+        run: python3 scripts/check_version_sync.py
+
+      - name: Audit-report gate vectors
+        run: python3 tests/audit_report/run_vectors.py
+
+      - name: Name policy (full repository scan)
+        run: python3 .githooks/name_guard.py scan-all
+
+      - name: Name policy (commit messages)
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -u
+          if [ -z "${BASE_SHA:-}" ] \
+             || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            echo "No usable base commit; checking HEAD only."
+            commits=$(git rev-parse HEAD)
+          else
+            echo "Checking commit messages in ${BASE_SHA}..HEAD"
+            commits=$(git log --format=%H "${BASE_SHA}..HEAD")
+          fi
+          fail=0
+          for c in $commits; do
+            git log -1 --format=%B "$c" > "$RUNNER_TEMP/msg.txt"
+            if ! python3 .githooks/name_guard.py commit-msg "$RUNNER_TEMP/msg.txt"; then
+              echo "  ^ in commit $c"
+              fail=1
+            fi
+          done
+          echo "commit-msg scan: $(echo "$commits" | wc -w) commit(s) checked"
+          exit $fail

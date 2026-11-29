@@ -13,6 +13,12 @@ path setting is local to each clone):
 git config core.hooksPath .githooks
 ```
 
+The hooks give fast local feedback before a commit is written. They are not the
+authority: the same gates run in GitHub Actions on every push and pull request to
+`main` (`.github/workflows/gates.yml`), where the name-policy scan covers every
+tracked file rather than only the staged diff. A pull request that fails a gate in
+CI is not merged, whether or not the hooks were active in the contributor's clone.
+
 ### New Checklist Items
 
 Every item in the standard must be **backed by a real incident**. Every candidate must also pass the admission gate ([docs/ADMISSION_CRITERIA.md](docs/ADMISSION_CRITERIA.md), section 2) and the release sync checklist (section 9) before merge. To propose a new item:
