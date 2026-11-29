@@ -6,6 +6,25 @@ All notable changes to the Memory Architecture Quality Standard.
 
 ## [Unreleased]
 
+### Changed (live assistant memory audit, 2026-11-28)
+
+*Derived from a live audit and remediation of a local assistant's memory system.
+The extension passed the admission criteria (docs/ADMISSION_CRITERIA.md) with
+measured lineage. Editorial rule applied: the extension names a failure
+mechanism, not an episode; draws a boundary, not a list; is verifiable by
+procedure or observation. Attribution: internal review and approval by the
+project owner.*
+
+**Extensions (1):**
+
+- **D1** expanded: the threshold's placement is justified by measurement against
+  records known to be relevant to their queries, not by a statistic derived from
+  the metric's own top-ranked output. A threshold calibrated on the metric's own
+  top-N sits above the range where genuine matches fall and penalizes all of
+  them, while the item remains nominally satisfied — a soft threshold exists and
+  importance does not override it. Where no value separates labelled targets from
+  random pairs, the gate is neutralized rather than tuned.
+
 ### Backlog (pending)
 
 - Runtime observability of ranking-signal distribution drift: no
@@ -54,6 +73,12 @@ All notable changes to the Memory Architecture Quality Standard.
   configuration rather than from what actually served the request — vectors
   from two models in one index under one marker. Same mechanism as the P8
   lineage above, audited-system side; awaiting measured lineage (§2.5)
+- E1 extension candidate: shortening at a clean sentence boundary is not semantic
+  summarization — the result reads as complete while content is lost, and nothing
+  in the output signals the loss. An implementation may cut only at sentence
+  boundaries, label the function as E1-compliant, and still violate the item's
+  first clause. Awaiting measured lineage (§2.5): an assembled prompt containing a
+  memory fragment carrying the truncation marker, with its record id.
 
 ## [1.10.1] - 2026-11-18
 
