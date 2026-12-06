@@ -80,6 +80,7 @@ def main() -> int:
     for pattern, label, expected in (
         (r'version: "(\d+\.\d+(?:\.\d+)?)"', "CITATION.cff version", version),
         (r'date-released: "(\d{4}-\d{2}-\d{2})"', "CITATION.cff date-released", date),
+        (r"A practical (\d+)-item", "CITATION.cff abstract item count", items),
     ):
         found = re.findall(pattern, cff)
         if not found:

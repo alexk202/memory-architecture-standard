@@ -39,6 +39,13 @@ All notable changes to the Memory Architecture Quality Standard.
 - Context overflow guard (MAQS_BASE, observation only)
 - Type contract verification (MAQS_BASE)
 - Axis C mechanism taxonomy: docs/TAXONOMY.md (MAQS_BASE)
+- Single source for every version a repository declares, with a local gate:
+  four drift findings in the v1.11 release — an evaluator page derived from
+  SPEC v0.3, a mapping-doc heading, a dead version pin in the GitHub action,
+  and a harness promise pinned to an already-released version — had one cause:
+  a version claim outside any gate's scope. Each repository declares each
+  version once and checks every other mention against it; no cross-repo access
+  required. Targeted at the next minor release.
 
 ## [1.11] - 2026-12-06
 
