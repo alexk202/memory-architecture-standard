@@ -5,7 +5,7 @@
 [![Version](https://img.shields.io/badge/version-1.11-blue.svg)]()
 [![License](https://img.shields.io/badge/license-CC--BY--SA--4.0-green.svg)]()
 [![Items](https://img.shields.io/badge/checklist-102_items-orange.svg)]()
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24354847.svg)](https://doi.org/10.5281/zenodo.24354847)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24898208.svg)](https://doi.org/10.5281/zenodo.24898208)
 [![Gates](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml/badge.svg?branch=main)](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml)
 
 ---
