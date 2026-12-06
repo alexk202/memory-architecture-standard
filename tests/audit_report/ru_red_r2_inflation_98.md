@@ -56,6 +56,8 @@
 | **D10** | да | static | synthetic.md:97 |  |
 | **D11** | да | static | synthetic.md:98 |  |
 | **D12** | да | static | synthetic.md:99 |  |
+| **D13** | да | static | synthetic.md:100 |  |
+| **D14** | да | static | synthetic.md:101 |  |
 | **E1** | да | static | synthetic.md:41 |  |
 | **E2** | да | static | synthetic.md:42 |  |
 | **E3** | да | static | synthetic.md:43 |  |
@@ -106,6 +108,7 @@
 | **I14** | да | static | synthetic.md:88 |  |
 | **I15** | да | static | synthetic.md:89 |  |
 | **I16** | да | static | synthetic.md:90 |  |
+| **I17** | да | static | synthetic.md:91 |  |
 | **J1** | да | static | synthetic.md:91 |  |
 | **J2** | да | static | synthetic.md:92 |  |
 | **J3** | да | static | synthetic.md:93 |  |
@@ -121,12 +124,12 @@
 | A. Валидация входа | 7 | 6 | 1 | 0 | 0 | 0 |
 | B. Запись | 6 | 6 | 0 | 0 | 0 | 0 |
 | C. Рост | 8 | 8 | 0 | 0 | 0 | 0 |
-| D. Выборка | 12 | 12 | 0 | 0 | 0 | 0 |
+| D. Выборка | 14 | 14 | 0 | 0 | 0 | 0 |
 | E. Сборка | 13 | 13 | 0 | 0 | 0 | 0 |
 | F. Петля | 8 | 8 | 0 | 0 | 0 | 0 |
 | G. Изоляция | 7 | 7 | 0 | 0 | 0 | 0 |
 | H. Конкурентность | 6 | 6 | 0 | 0 | 0 | 0 |
-| I. Наблюдаемость | 16 | 16 | 0 | 0 | 0 | 0 |
+| I. Наблюдаемость | 17 | 17 | 0 | 0 | 0 | 0 |
 | J. Процесс | 6 | 6 | 0 | 0 | 0 | 0 |
 
 ## Провалы [КРИТ]

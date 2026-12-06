@@ -1,6 +1,6 @@
 # Audit Report Template
 
-**Standard version:** MAQS v1.10.1
+**Standard version:** MAQS v1.11
 **Audit date:** YYYY-MM-DD
 **System:** [System name / identifier]
 **Audited version:** <commit SHA> — or — no-SHA: <reason>; reconstructed as <SHA> by <method>
@@ -104,6 +104,8 @@ Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guardi
 | **D10** | | | | |
 | **D11** | | | | |
 | **D12** | | | | |
+| **D13** | | | | |
+| **D14** | | | | |
 | **E1** | | | | |
 | **E2** | | | | |
 | **E3** | | | | |
@@ -154,6 +156,7 @@ Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guardi
 | **I14** | | | | |
 | **I15** | | | | |
 | **I16** | | | | |
+| **I17** | | | | |
 | **J1** | | | | |
 | **J2** | | | | |
 | **J3** | | | | |
@@ -171,12 +174,12 @@ Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guardi
 | A. Input Validation | 7 | | | | | |
 | B. Write Integrity | 6 | | | | | |
 | C. Growth Management | 8 | | | | | |
-| D. Retrieval | 12 | | | | | |
+| D. Retrieval | 14 | | | | | |
 | E. Context Assembly | 13 | | | | | |
 | F. Feedback Loop | 8 | | | | | |
 | G. Isolation | 7 | | | | | |
 | H. Concurrency | 6 | | | | | |
-| I. Observability | 16 | | | | | |
+| I. Observability | 17 | | | | | |
 | J. Change Management | 6 | | | | | |
 
 *The last column, Failed [CRIT], holds the NUMBER of [CRIT] failures in the
@@ -241,4 +244,4 @@ with "Suggested Priorities (auditor's view, non-binding)" — no sprints, no sta
 
 ---
 
-*Generated using MAQS v1.10.1 Audit Report Template*
+*Generated using MAQS v1.11 Audit Report Template*

@@ -1,0 +1,234 @@
+# Candidate Queue
+
+Candidates that passed some gates and await evidence. Fixed schema per entry, so the queue is auditable the way the checklist is.
+
+This queue never appears in `STANDARD.md`, the protocol table, `docs/QUICK_CHECK.md` or `examples/AUDIT_REPORT_TEMPLATE.md`, and no audit report carries a verdict row for a queue entry: those four carry item counts that `scripts/check_version_sync.py` and the R8 vectors treat as a single source.
+
+A candidate id is assigned once and never reused: if an entry is withdrawn or moves to the rejection log, its id stays with it and is not given to another entry. Retroactive renumbering is prohibited — one class, one key.
+
+## Queue rules
+
+1. **No number before admission.** A queue entry names its target section and,
+   for an extension, its target item. It never carries `D15`, `I18`, `E14`.
+   Identity is the candidate id. *Reason: B1 — one class, one key.*
+2. **Every entry names the gate it fails.** An entry with all five passing is
+   not a queue entry, it is a release item. *Reason: without this the queue
+   becomes the place where admissible items quietly rot, and §2.5 stops being a
+   gate and becomes a mood.*
+3. **The missing evidence is stated concretely enough to be collected.** "Needs
+   lineage" is not an entry; "record ids, before/after counts and the artifact
+   hash" is. *Reason: §2.5 names the evidence forms; an entry that does not name
+   its own is unfalsifiable and will be re-argued instead of closed.*
+4. **Source recorded on every entry.** *Reason: §5 caps 5 numbered items per
+   source, enforced across releases; on admission the source's counter
+   continues, which is impossible if the source is not carried.*
+5. **The queue never appears in `STANDARD.md`, the protocol table,
+   `docs/QUICK_CHECK.md` or `examples/AUDIT_REPORT_TEMPLATE.md`.** One line
+   stating this in the queue header. *Reason: those four carry item counts that
+   `scripts/check_version_sync.py` and the R8 vectors treat as a single source;
+   one queue row added "for completeness" turns the gate red.*
+6. **An audit report never carries a verdict row for a queue entry.** *Reason:
+   the verdict table is counted against the item total; a row for an unadmitted
+   class is R8 rule-gap and protocol drift — the condition two test vectors
+   already exist to catch.*
+
+## Entries
+
+### C-2026-12-05-01 — agent traits separated from memory evidence
+
+- **Class** (tech-free, pre-checks §2.1): the interpretation of a diagnostic
+  answer does not separate the agent's stable behavioral traits from evidence
+  about memory, so a habitual trait reads as a memory defect.
+- **Source:** Ljosha, 2026-12-05 (§5 budget: this source has 3 of 5 numbered
+  items in v1.11)
+- **Target:** extension of I15 — no number is reserved
+- **Closest existing item** (pre-checks §2.3): I15, "identify the layer before
+  interpreting"; this adds a second axis to the same principle
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 extension · 2.4 pass · **2.5 fail**
+- **Missing evidence:** the probe transcript as an artifact, with record ids and
+  timestamps of the records recalled, and the baseline trait list recorded
+  before the probe
+- **Status:** open
+
+### C-2026-12-05-02 — per-record passport in assembled context
+
+- **Class** (tech-free, pre-checks §2.1): two of three memory layers injected
+  records without author, date or type, so the model could not tell whose
+  statement it was reading or how old.
+- **Source:** Ljosha, 2026-12-05
+- **Target:** section E (context assembly) — not stated in the source candidate;
+  inferred and approved by the owner, 2026-12-06
+- **Closest existing item** (pre-checks §2.3): — (not stated in the source
+  candidate)
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 — · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a before/after measurement of assembled context with
+  record ids
+- **Status:** open
+
+### C-2026-12-05-03 — internal scores leaking into the model's view
+
+- **Class** (tech-free, pre-checks §2.1): a relevance figure appeared inside the
+  text presented to the assistant as its own perception.
+- **Source:** Ljosha, 2026-12-05
+- **Target:** Section E candidate (provenance/rendering)
+- **Closest existing item** (pre-checks §2.3): adjacent to the
+  docs/CONTEXT_PROVENANCE.md entry
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 — · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a measured assembled prompt
+- **Status:** open
+
+### C-2026-12-05-04 — no cross-layer deduplication
+
+- **Class** (tech-free, pre-checks §2.1): the same record could enter the
+  context twice through two layers, and near-duplicates both entered.
+- **Source:** Ljosha, 2026-12-05
+- **Target:** section E (context assembly) — not stated in the source candidate;
+  inferred and approved by the owner, 2026-12-06
+- **Closest existing item** (pre-checks §2.3): — (not stated in the source
+  candidate)
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 — · 2.4 pass · **2.5 fail**
+- **Missing evidence:** counts of duplicate injections per assembled context
+- **Status:** open
+
+### C-2026-12-05-05 — label-wise summary gluing
+
+- **Class** (tech-free, pre-checks §2.1): summaries assembled by concatenating
+  per-label fragments rather than summarizing the whole record, producing
+  malformed composite names.
+- **Source:** Ljosha, 2026-12-05
+- **Target:** section E (context assembly) — not stated in the source candidate;
+  inferred and approved by the owner, 2026-12-06
+- **Closest existing item** (pre-checks §2.3): — (not stated in the source
+  candidate)
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 — · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a measured example set
+- **Status:** open
+
+### C-2026-12-05-06 — logical optimistic concurrency (`expected_etag` CAS)
+
+- **Class** (tech-free, pre-checks §2.1): two agents reading the same record at
+  t0 write back at t1/t2 and the second silently clobbers the first; both
+  transactions are individually correct, so H1/H2 at their stated scope (locks
+  within async/multithreaded processing) do not catch it.
+- **Source:** community comment (Dev.to, Memory-os-ai), 2026-12-05
+- **Target:** extension of H2 — no new number (optimistic concurrency as such
+  is a general database concern; what is memory-specific is that a clobbered
+  memory record has no second source and no reader watching the field, so the
+  lost write is silent and permanent)
+- **Closest existing item** (pre-checks §2.3): H1/H2 at their stated scope
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 extension · 2.4 pass · **2.5 fail**
+- **Missing evidence:** the two writers, the field, before/after values, the
+  detection method, and the number of records affected
+- **Status:** open
+
+### C-2026-12-05-07 — similarity-based silent supersession
+
+- **Class** (tech-free, pre-checks §2.1): a write supersedes or archives an
+  existing record because a similarity score crosses a threshold, destroying
+  records that are near in wording and opposite in meaning (two decisions
+  differing by one condition).
+- **Source:** community comment (Dev.to, Memory-os-ai), 2026-12-05
+- **Target:** Section B candidate, new number
+- **Closest existing item** (pre-checks §2.3): not covered — B3 requires
+  deduplication by semantic key and pushes toward merging duplicates, B2 covers
+  only dedup direction, G5 covers the first-write description latch under hash
+  dedup, D13 covers a ranking field that is its own input — none asks what
+  predicate decides that two records are the same thing
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail** (closest
+  to admission; new number in section B when lineage arrives)
+- **Missing evidence:** the threshold in use, the count of superseded records,
+  one pair proven semantically distinct, and reachable-vs-active counts before
+  and after
+- **Status:** open
+
+### C-2026-12-05-08 — code-to-memory staleness
+
+- **Class** (tech-free, pre-checks §2.1): a record asserts something about an
+  external mutable artifact (a file, a config, a document, a URL) and carries
+  no means of telling whether that artifact still says it; the drift check must
+  mutate neither the memory store nor the external artifact.
+- **Source:** community comment (Dev.to, Memory-os-ai), 2026-12-05
+- **Target:** Section G candidate
+- **Closest existing item** (pre-checks §2.3): G4 (external contract:
+  schema/semantics changes detected) and A5 (provenance captured) — neither
+  requires revalidation at read time, since provenance records where a record
+  came from, not whether it still holds
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a record id, the artifact's version or hash at write
+  time and at read time, and the consequence observed
+- **Status:** open
+
+## Migrated from the CHANGELOG backlog (2026-12-06)
+
+Candidate entries previously held in the CHANGELOG `### Backlog (pending)`
+list. They keep no checklist numbers (release package §5 migration: "the
+candidate entries previously held in the backlog list move to the queue and
+lose their reserved numbers"). No candidate ids are assigned to them.
+
+### Edit-state verification
+
+- **Class** (tech-free, pre-checks §2.1): edit-state verification (MAQS_BASE) —
+  renumbered from E13 (v1.7).
+- **Source:** MAQS_BASE
+- **Target:** section E — no number is reserved (the entry held the checklist
+  number E14 through two releases without having passed the gate)
+- **Closest existing item** (pre-checks §2.3): — (not stated in the source
+  entry)
+- **Gates:** **2.5 fail** (awaiting measured lineage)
+- **Missing evidence:** measured lineage
+- **Status:** open
+
+### Punctuation normalization in lexical gate tokenization
+
+- **Class** (tech-free, pre-checks §2.1): punctuation normalization in lexical
+  gate tokenization.
+- **Source:** — (not stated in the source entry)
+- **Target:** extension of D1 — no new number
+- **Closest existing item** (pre-checks §2.3): D1
+- **Gates:** **2.5 fail** (awaits product lineage per §2.5; no
+  development-lineage exception)
+- **Missing evidence:** product lineage per §2.5
+- **Status:** open
+
+### Embedding-model marker written from the declared configuration
+
+- **Class** (tech-free, pre-checks §2.1): the embedding-model marker written
+  from the declared configuration rather than from what actually served the
+  request — vectors from two models in one index under one marker.
+- **Source:** — (not stated in the source entry; it references the P8 lineage
+  above, audited-system side)
+- **Target:** extension of D8 — no new number
+- **Closest existing item** (pre-checks §2.3): D8
+- **Gates:** **2.5 fail**
+- **Missing evidence:** measured lineage (§2.5)
+- **Status:** open
+
+### Shortening at a clean sentence boundary (E1 extension)
+
+- **Class** (tech-free, pre-checks §2.1): shortening at a clean sentence
+  boundary is not semantic summarization — the result reads as complete while
+  content is lost, and nothing in the output signals the loss. An
+  implementation may cut only at sentence boundaries, label the function as
+  E1-compliant, and still violate the item's first clause.
+- **Source:** — (not stated in the source entry)
+- **Target:** extension of E1 — no new number
+- **Closest existing item** (pre-checks §2.3): E1
+- **Gates:** **2.5 fail**
+- **Missing evidence:** an assembled prompt containing a memory fragment
+  carrying the truncation marker, with its record id
+- **Status:** open
+
+### Runtime observability of ranking-signal distribution drift
+
+- **Class** (tech-free, pre-checks §2.1): no section I item covers it — I1
+  monitors memory contamination, I2 requires a metric per graceful fallback,
+  neither watches the distribution of a ranking signal (importance, confidence,
+  similarity) for collapse or loss of discrimination.
+- **Source:** — (not stated in the source entry)
+- **Target:** section I — no number is reserved
+- **Closest existing item** (pre-checks §2.3): I1, I2
+- **Gates:** **2.5 fail** (awaiting measured lineage from production
+  observation, not a one-off simulation on a copy — ADMISSION_CRITERIA §2.5,
+  §4)
+- **Missing evidence:** measured lineage from production observation
+- **Status:** open

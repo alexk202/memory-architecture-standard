@@ -2,9 +2,9 @@
 
 **A practical audit checklist for LLM-based systems with persistent memory.**
 
-[![Version](https://img.shields.io/badge/version-1.10.1-blue.svg)]()
+[![Version](https://img.shields.io/badge/version-1.11-blue.svg)]()
 [![License](https://img.shields.io/badge/license-CC--BY--SA--4.0-green.svg)]()
-[![Items](https://img.shields.io/badge/checklist-99_items-orange.svg)]()
+[![Items](https://img.shields.io/badge/checklist-102_items-orange.svg)]()
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24354847.svg)](https://doi.org/10.5281/zenodo.24354847)
 [![Gates](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml/badge.svg?branch=main)](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml)
 
@@ -12,7 +12,7 @@
 
 ## What Is This?
 
-A 99-item audit checklist for any LLM-based assistant or agent that accumulates memory across sessions — dialog, episodic, semantic, vector, graph, or multimodal.
+A 102-item audit checklist for any LLM-based assistant or agent that accumulates memory across sessions — dialog, episodic, semantic, vector, graph, or multimodal.
 
 Covers the full memory loop: ingestion → storage → retrieval → context assembly → model → output → feedback.
 
@@ -63,15 +63,15 @@ Each symptom maps to specific checklist items. See **Section K (Quick Diagnostic
 | **A. Input Validation** | What enters memory — and what shouldn't | 7 |
 | **B. Write Integrity** | Idempotency, deduplication, transactions | 6 |
 | **C. Growth Management** | Limits, retention, cache invalidation | 8 |
-| **D. Retrieval** | Ranking, gating, embedding compatibility | 12 |
+| **D. Retrieval** | Ranking, gating, embedding compatibility | 14 |
 | **E. Context Assembly** | Summarization, budgets, position awareness, artifact separation | 13 |
 | **F. Feedback Loop** | Anti-recursion, echo prevention, authority laundering | 8 |
 | **G. Isolation** | Trust boundaries, domain separation, negative fixtures | 7 |
 | **H. Concurrency** | Migrations, races, test isolation | 6 |
-| **I. Observability** | Monitoring, recovery, diagnostics, warning dedup, escalation | 16 |
+| **I. Observability** | Monitoring, recovery, diagnostics, warning dedup, escalation | 17 |
 | **J. Change Management** | One change at a time, rollback, baselines | 6 |
 | **K. Quick Diagnostics** | Symptom → probable defect mapping | — |
-| | **Total** | **99** |
+| | **Total** | **102** |
 
 ## Criticality Levels
 
@@ -106,6 +106,8 @@ Post-audit: remediation via roadmap, one wave at a time, with commits and status
 - [`docs/ADMISSION_CRITERIA.md`](docs/ADMISSION_CRITERIA.md) — admission gate for new checklist items
 - [`docs/AUDIT_GUIDE.md`](docs/AUDIT_GUIDE.md) — how to conduct, deliver, and report an audit (effective from v1.8)
 - [`docs/patterns/TEST_EVIDENCE_PATTERNS.md`](docs/patterns/TEST_EVIDENCE_PATTERNS.md) — non-normative test-evidence patterns: MAQS classifies what to prove, the patterns show how
+- [`docs/CANDIDATE_QUEUE.md`](docs/CANDIDATE_QUEUE.md) — candidates awaiting evidence; no checklist number is reserved before admission
+- [`docs/REJECTION_LOG.md`](docs/REJECTION_LOG.md) — append-only log of rejected candidates and the reason for each
 
 ## Companion Articles
 

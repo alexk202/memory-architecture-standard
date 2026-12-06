@@ -6,34 +6,8 @@ All notable changes to the Memory Architecture Quality Standard.
 
 ## [Unreleased]
 
-### Changed (live assistant memory audit, 2026-11-28)
-
-*Derived from a live audit and remediation of a local assistant's memory system.
-The extension passed the admission criteria (docs/ADMISSION_CRITERIA.md) with
-measured lineage. Editorial rule applied: the extension names a failure
-mechanism, not an episode; draws a boundary, not a list; is verifiable by
-procedure or observation. Attribution: internal review and approval by the
-project owner.*
-
-**Extensions (1):**
-
-- **D1** expanded: the threshold's placement is justified by measurement against
-  records known to be relevant to their queries, not by a statistic derived from
-  the metric's own top-ranked output. A threshold calibrated on the metric's own
-  top-N sits above the range where genuine matches fall and penalizes all of
-  them, while the item remains nominally satisfied — a soft threshold exists and
-  importance does not override it. Where no value separates labelled targets from
-  random pairs, the gate is neutralized rather than tuned.
-
 ### Backlog (pending)
 
-- Runtime observability of ranking-signal distribution drift: no
-  section I item covers it — I1 monitors memory contamination, I2
-  requires a metric per graceful fallback, neither watches the
-  distribution of a ranking signal (importance, confidence,
-  similarity) for collapse or loss of discrimination. Candidate for
-  section I; awaiting measured lineage from production observation,
-  not a one-off simulation on a copy (ADMISSION_CRITERIA §2.5, §4)
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
   references — resolved against the audited commit (the SHA from the
   report header), not the current tree; a --baseline delta mode for
@@ -43,8 +17,6 @@ project owner.*
   candidates pass the admission gate (docs/ADMISSION_CRITERIA.md §2),
   growth budget (§5) and release sync checklist (§9) before entering
   a release
-- E14 Edit-state verification (MAQS_BASE) — renumbered from E13
-  (v1.7); awaiting measured lineage
 - G8: Forgetting cascade (GDPR right to be forgotten —
   coordinated deletion across all stores)
 - docs/VERIFICATION_QUERIES.md — example SQL/commands for
@@ -67,18 +39,179 @@ project owner.*
 - Context overflow guard (MAQS_BASE, observation only)
 - Type contract verification (MAQS_BASE)
 - Axis C mechanism taxonomy: docs/TAXONOMY.md (MAQS_BASE)
-- D1: punctuation normalization in lexical gate tokenization — awaits
-  product lineage per §2.5; no development-lineage exception.
-- D8 extension candidate: the embedding-model marker written from the declared
-  configuration rather than from what actually served the request — vectors
-  from two models in one index under one marker. Same mechanism as the P8
-  lineage above, audited-system side; awaiting measured lineage (§2.5)
-- E1 extension candidate: shortening at a clean sentence boundary is not semantic
-  summarization — the result reads as complete while content is lost, and nothing
-  in the output signals the loss. An implementation may cut only at sentence
-  boundaries, label the function as E1-compliant, and still violate the item's
-  first clause. Awaiting measured lineage (§2.5): an assembled prompt containing a
-  memory fragment carrying the truncation marker, with its record id.
+
+## [1.11] - 2026-12-06
+
+### Added (live assistant memory remediation, 2026-12-05)
+
+*Derived from a live audit and remediation of a local assistant's memory system
+(`Ljosha`, 2026-12-04/05). Both items passed the admission criteria
+(docs/ADMISSION_CRITERIA.md) with measured lineage taken on a copy of the store
+opened `immutable=1`; the live bases were never opened for analysis (P10).
+Growth budget: 2 of 5 permitted from a single source. Attribution: internal
+review and approval by the project owner.*
+
+**New items (2):**
+
+- **D13 Derived ranking value persisted into its source field** [CRIT]: a
+  ranking signal is not recomputed from its own previous value and stored back
+  into the same field. Signals are stored; weight, score or confidence is
+  derived at query time and written back to no field that participates in its
+  own computation. The transformation compounds, is not idempotent, and
+  overwrites the original signal irrecoverably — remediation can stop the decay
+  but cannot restore what was overwritten. The defect is aggravated where
+  retrieval, rather than a schedule, triggers the recomputation: reading the
+  store then degrades exactly the records retrieval found, and the system
+  forgets what it uses most. Distinct from D12: D12 bounds the magnitude of a
+  catch-up pass over a correctly separated signal, while this item concerns the
+  direction of the write — no bound makes a self-consuming field safe.
+  Verification: trace every writer of each ranking-consumed field; a field that
+  is both an input and an output of the same computation is a finding. On a
+  copy, compare records reachable by the primary retrieval path against the
+  active total. Lineage: Ljosha, 2026-12-04/05 — two independent decay writers
+  persisted `importance * 0.95^days` into the field they read, one of them
+  inside the recall path; of 2492 stored records 10 were reachable, and 10
+  distinct records surfaced across 55 fixed questions. After deriving weight at
+  query time and ranking relatively instead of gating at 0.2: 2492 reachable,
+  146 distinct across the same questions. The pre-decay values remain
+  unrecoverable.
+
+- **I17 Monitoring contract matches the store's declared policy** [IMP]:
+  monitoring and integrity rules over a memory store are consistent with that
+  store's own declared policy. A store bounded by a declared retention policy
+  (C1) is not verified by record presence — a presence- or row-count-based
+  integrity check (I3) reports legitimate pruning as data loss. A condition the
+  store's declared content policy permits — record sizes within the declared
+  quota (C3), content the system is expected to hold — is classified as an
+  observation, not as a degradation carrying a repeat counter and an escalation
+  path (I10, I12). A rule that assumes the observed property moves in one
+  direction only, applied where the declared normal state moves the other way,
+  guarantees a false alarm on a healthy store: the escalation items, followed
+  correctly, then produce the defect instead of preventing it. Verification: for
+  each monitored condition, name the action that resolves it and the declared
+  policy clause it violates — a condition with neither must not carry a counter
+  or a latch; for each store under a presence-based integrity rule, diff that
+  rule against the declared retention policy. Lineage: Ljosha, 2026-12-05 — an
+  anomalous-message count (7 records over a 20,000-character threshold, a
+  permanently normal state: the owner pastes documents into the dialog) carried
+  a repeat counter at 2 against an escalation threshold of 3, so the next
+  startup would have latched a critical verdict and the startup gate would have
+  refused to start a healthy system; a feedback store bounded by TTL 90 days and
+  100,000 events was classified as count-tracked, so legitimate pruning would
+  have been reported as data loss — while a second store with equally legitimate
+  TTL deletion had already been classified correctly, which is what exposed the
+  inconsistency as one of classification rather than of arithmetic.
+
+
+### Added (controlled retrieval-feedback experiment, 2026-12-06)
+
+*Derived from a controlled experiment on a live assistant's memory during
+remediation, on a snapshot opened `immutable=1`; counters were held in process
+memory and the live stores were never opened (P10). Passed the admission
+criteria with measured lineage and an independent control channel. Growth
+budget: third of 5 permitted from this source (D13, I17, D14). Attribution:
+internal review and approval by the project owner.*
+
+- **D14 Ranking signal derived from past retrieval outcomes** [IMP]: a ranking
+  signal is not derived from the outcomes of past retrievals unless a ranking
+  channel independent of those outcomes is guaranteed. Where a counter of past
+  selections, uses or offers feeds the ranking function, retrieval concentrates
+  retrieval and the reachable set of records shrinks with use. The reference
+  loop closes a second time — RETRIEVAL → RETRIEVAL — with no content
+  re-entering memory, so an audit of feedback contamination finds nothing: the
+  loop runs through a statistic rather than through text. Nearest existing
+  items and why they miss it: F5 prohibits a write side-effect of retrieval
+  into the searched store, but in its stated scope of content — recall results
+  re-entering as records, the query persisted as a record, a self-match
+  consuming a retrieval slot — while a usage counter creates no record, matches
+  nothing and consumes no slot; F4 measures the share of model-generated
+  content, which was 19% at measurement, i.e. healthy; D13 covers a derived
+  value persisted into its own source field, whereas here the counter is a
+  separate field correctly derived at read time. Two mechanisms amplify the
+  closure and are verified with it: a term whose normalization is unbounded
+  above exceeds its declared share; and absence of history mapped to the worst
+  value of a term's band rather than its neutral point, converting "never
+  tried" into "tried and found useless". Verification is static and sufficient
+  on its own: enumerate ranking inputs produced by retrieval itself and confirm
+  for each a bound equal to its declared share and a neutral mapping for empty
+  history. Where a figure for the cost is required, run one varying question set
+  with the signal live and frozen and compare distinct records reached; a metric
+  that behaves identically with and without feedback does not measure feedback.
+  Lineage: Ljosha, 2026-12-05/06 — 24 rounds of 55 questions drawn without
+  repeats from a pool of 1307, two arms identical but for the counter, cosine
+  control channel identical in both at 1556 distinct records: 711 against 1164
+  distinct reached, a gap of 453 (39%); 979 against 1345 (366, 27%) after
+  bounding each term to its declared share; 1278 against 1458 (180, 12.3%) after
+  mapping empty history to the mid-band. A term with declared share 0.2
+  contributed 0.200, 0.271, 0.404 and 0.553 at 6, 13, 50 and 217 offers, against
+  a principal term whose maximum is 0.700. Of 69 records dropped from a
+  reachable set, 68 had zero usage history. An earlier run of the same 55
+  questions 25 times showed both channels flat, read at first as a lock-out and
+  in fact an artifact of a deterministic ranker answering identical questions;
+  the control channel exposed it, and the varying question set is part of the
+  item's verification for that reason.
+
+
+### Changed (live assistant memory audit, 2026-11-28)
+
+*Derived from a live audit and remediation of a local assistant's memory system.
+The extension passed the admission criteria (docs/ADMISSION_CRITERIA.md) with
+measured lineage. Editorial rule applied: the extension names a failure
+mechanism, not an episode; draws a boundary, not a list; is verifiable by
+procedure or observation. Attribution: internal review and approval by the
+project owner.*
+
+**Extensions (1):**
+
+- **D1** expanded: the threshold's placement is justified by measurement against
+  records known to be relevant to their queries, not by a statistic derived from
+  the metric's own top-ranked output. A threshold calibrated on the metric's own
+  top-N sits above the range where genuine matches fall and penalizes all of
+  them, while the item remains nominally satisfied — a soft threshold exists and
+  importance does not override it. Where no value separates labelled targets from
+  random pairs, the gate is neutralized rather than tuned.
+
+### Changed (live assistant memory remediation, 2026-12-05)
+
+**Extensions (1):**
+
+- **D1** expanded, second direction: verification against the observed
+  distribution is two-sided. A threshold above the range where genuine matches
+  fall penalizes every true match (the clause added 2026-11-28); a threshold
+  below the whole observed distribution of the scores it gates is inert — it
+  removes nothing, and an auditor reading the code finds a protection that does
+  not protect. Both directions are checked against the same artifact: the score
+  distribution of labelled targets and of random pairs from the same corpus. A
+  gate whose removal changes no output is dead, and is recalibrated or removed
+  rather than left standing as evidence of protection. Lineage: a similarity
+  floor of 0.10 sat below the 25th percentile of 125,971 positive pairs
+  (p25 0.0227) and below almost every top-5 minimum (p25 0.229 across 1307 user
+  turns); output composition was identical at 0, 0.01, 0.05 and 0.10 (275
+  results, 219 distinct records, 0 empty of 55 questions), while 0.3 emptied 14
+  of 55 questions and 0.5 emptied 37.
+
+### Changed (2026-12-06)
+
+- **§1 Reference Loop Model**: the loop is noted to close twice. Besides
+  OUTPUT → INGESTION, a ranking signal fed by retrieval outcomes closes
+  RETRIEVAL → RETRIEVAL. The second closure carries no content and is therefore
+  invisible to a check for feedback contamination. The `Loop → Sections Mapping`
+  table is corrected with it: the RETRIEVAL row gains closure of ranking on its
+  own past outcomes, and the FEEDBACK row is scoped to recursion of content,
+  with a pointer to D for a closure running through a ranking statistic.
+  Without the table change the standard would route every feedback edge to
+  Section F — the misdirection D14 measures.
+
+- **Candidate queue and rejection log introduced**: `docs/CANDIDATE_QUEUE.md`
+  holds candidates awaiting evidence under a fixed schema, with no checklist
+  number reserved before admission; `docs/REJECTION_LOG.md` is the append-only
+  log §3 of the admission criteria has referenced since v1.7 without the file
+  existing. `docs/ADMISSION_CRITERIA.md` gains §10 describing both. The
+  `[Unreleased]` backlog in this file keeps roadmap and tooling work only.
+  Migration: the candidate entries previously held in the backlog list move to
+  the queue and lose their reserved numbers — the "E14 Edit-state verification"
+  entry becomes a queue entry targeting section E with no number, since it held
+  a checklist number through two releases without having passed the gate.
 
 ## [1.10.1] - 2026-11-18
 

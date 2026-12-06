@@ -144,7 +144,7 @@ The standard had **74** items at v1.0, **93** at v1.6, **96** at
 v1.7, and stays at **96** at v1.8 (extension release: expansions
 only, no new numbered items), reaches **98** at v1.9 (two new
 retrieval items: D10, D11) and **99** at v1.10 (D12, bounded
-catch-up decay), unchanged at **99** at v1.10.1 (header version sync).
+catch-up decay), unchanged at **99** at v1.10.1 (header version sync), and reaches **102** at v1.11 (three new items: D13, I17, D14).
 Growth rate:
 
 | Release | Items | Δ | Source |
@@ -163,6 +163,7 @@ Growth rate:
 | v1.9.1 | 98 | 0 | verdict rules clarification, protocol table D = 11, gate check R8, P8 extension |
 | v1.10 | 99 | +1 | D12 bounded catch-up decay |
 | v1.10.1 | 99 | 0 | standard header version sync, version-sync gate |
+| v1.11 | 102 | +3 | D13, I17, D14 |
 
 **Guideline:** a single source (one system, one session, one corpus
 pass) should not contribute more than **5 new numbered items** per
@@ -263,6 +264,23 @@ the PR description:
 
 All boxes checked = merge permitted. Any unchecked box = merge
 blocked. No exceptions.
+
+---
+
+## 10. Candidate queue and rejection log
+
+`docs/CANDIDATE_QUEUE.md` holds candidates that passed some gates and await
+evidence, under a fixed schema per entry, so the queue is auditable the way the
+checklist is; no checklist number is reserved before admission, and a candidate
+id is assigned once and never reused. `docs/REJECTION_LOG.md` is the
+append-only log of rejected candidates — id, date, source, the class in one
+sentence, the gate or §4 category it fails, and one line of reasoning; where a
+candidate is rejected on reasoning rather than on a failed gate, that reasoning
+stands in place of the gate, which is then recorded as none. It closes the §3
+reference above. The `Backlog (pending)` list in `CHANGELOG.md` keeps roadmap
+and tooling work only. Neither file appears in `STANDARD.md`, the protocol
+table, `docs/QUICK_CHECK.md` or `examples/AUDIT_REPORT_TEMPLATE.md`, and no
+audit report carries a verdict row for a queue entry.
 
 ---
 

@@ -1,10 +1,10 @@
 # Quick Check: 13 Critical Items for AI Memory
 
-**Standard:** MAQS v1.10.1 · 13 of 99 items, all marked [CRIT] · about one hour
+**Standard:** MAQS v1.11 · 13 of 102 items, all marked [CRIT] · about one hour
 
 This page is for anyone who builds or runs an assistant or agent with long-term memory, local or hosted, and wants a first look before a full audit.
 
-It is not a verdict and not a replacement for the full checklist. Passing these 12 items does not mean a system conforms to MAQS. Failing one means a critical defect is likely present.
+It is not a verdict and not a replacement for the full checklist. Passing these 13 items does not mean a system conforms to MAQS. Failing one means a critical defect is likely present.
 
 **Before you start:** run every check on a test instance or on a copy of the stores. Never plant test data in a live memory store.
 
@@ -155,7 +155,7 @@ Each item has four parts:
 
 ## Next steps
 
-- The full checklist: [STANDARD.md](../STANDARD.md) (99 items; Russian: [STANDARD_RU.md](../translations/STANDARD_RU.md)).
+- The full checklist: [STANDARD.md](../STANDARD.md) (102 items; Russian: [STANDARD_RU.md](../translations/STANDARD_RU.md)).
 - How to run a full audit: [AUDIT_GUIDE.md](AUDIT_GUIDE.md).
 - The report template: [AUDIT_REPORT_TEMPLATE.md](../examples/AUDIT_REPORT_TEMPLATE.md).
 
