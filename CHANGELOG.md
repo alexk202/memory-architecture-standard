@@ -6,6 +6,29 @@ All notable changes to the Memory Architecture Quality Standard.
 
 ## [Unreleased]
 
+### Added (documentation, 2026-12-07)
+
+- **docs/VMG_ALIGNMENT.md** — alignment and gap analysis against Verifiable
+  Memory Governance (VMG), the five-primitive framework of Lin et al.,
+  arXiv:2604.16548, pinned to version v6 (2026-11-23). Non-normative: it
+  admits nothing and changes the status of no item. Coverage is high on write
+  authorization and provenance capture; the findings are that no item requires
+  an authorization decision to be recorded, that lineage need not stay
+  resolvable through summarization and merge, that a restore is not required
+  to return primary and derived stores to one consistent point nor forbidden
+  from reinstating records erased after the recovery point, and that deletion
+  requires sync (C4) but not verified absence. Two halves of VMG are recorded
+  as out of scope rather than as gaps, per ADMISSION_CRITERIA §1: the
+  principal/ACL policy model, and bounded reconstruction after deletion, which
+  is established by attack and fails §2.4 as a checklist item.
+- Four candidates from that mapping entered `docs/CANDIDATE_QUEUE.md` as
+  C-2026-12-07-01…04. All four fail §2.5 — a framework in the literature is
+  not a measured incident — and stay queued until an incident with
+  measurements appears.
+- The roadmap entry "G8: Forgetting cascade" moved into the queue as
+  C-2026-12-07-04 and lost its reserved checklist number (queue rule 1: no
+  number before admission; one class, one key).
+
 ### Backlog (pending)
 
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
@@ -17,8 +40,6 @@ All notable changes to the Memory Architecture Quality Standard.
   candidates pass the admission gate (docs/ADMISSION_CRITERIA.md §2),
   growth budget (§5) and release sync checklist (§9) before entering
   a release
-- G8: Forgetting cascade (GDPR right to be forgotten —
-  coordinated deletion across all stores)
 - docs/VERIFICATION_QUERIES.md — example SQL/commands for
   each [CRIT] item; expand with filesystem and process checks
   (log sizes, orphaned index files, mtime divergence between

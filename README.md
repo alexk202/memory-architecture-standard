@@ -108,6 +108,7 @@ Post-audit: remediation via roadmap, one wave at a time, with commits and status
 - [`docs/patterns/TEST_EVIDENCE_PATTERNS.md`](docs/patterns/TEST_EVIDENCE_PATTERNS.md) — non-normative test-evidence patterns: MAQS classifies what to prove, the patterns show how
 - [`docs/CANDIDATE_QUEUE.md`](docs/CANDIDATE_QUEUE.md) — candidates awaiting evidence; no checklist number is reserved before admission
 - [`docs/REJECTION_LOG.md`](docs/REJECTION_LOG.md) — append-only log of rejected candidates and the reason for each
+- [`docs/VMG_ALIGNMENT.md`](docs/VMG_ALIGNMENT.md) — alignment and gap analysis against Verifiable Memory Governance (Lin et al., arXiv:2604.16548v6); non-normative
 
 ## Companion Articles
 

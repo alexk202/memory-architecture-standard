@@ -232,3 +232,81 @@ lose their reserved numbers"). No candidate ids are assigned to them.
   §4)
 - **Missing evidence:** measured lineage from production observation
 - **Status:** open
+
+### C-2026-12-07-01 — authorization decision recorded before consolidation
+
+- **Class** (tech-free, pre-checks §2.1): an entry is validated before it
+  enters long-term memory, but the authorization decision itself — who or what
+  allowed the write, under which policy — is not recorded, so after the fact
+  no one can tell whether a stored record was ever authorized.
+- **Source:** VMG alignment (WA), `docs/VMG_ALIGNMENT.md`, 2026-12-07 — a
+  framework in the literature, not a measured incident
+- **Target:** section A or B — no number is reserved
+- **Closest existing item** (pre-checks §2.3): A1, A5, B5 — the write is
+  validated and its provenance captured; none requires the decision to be
+  auditable afterwards
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
+- **Missing evidence:** an incident where a stored record could not be shown
+  to have been authorized, with the record ids and the write path involved
+- **Status:** open
+
+### C-2026-12-07-02 — lineage resolvable after summarization and merge
+
+- **Class** (tech-free, pre-checks §2.1): provenance is captured at write
+  time, but after a record is summarized or merged the chain back to the
+  originating write is no longer resolvable, so the origin of a surviving
+  statement cannot be established.
+- **Source:** VMG alignment (PV), `docs/VMG_ALIGNMENT.md`, 2026-12-07
+- **Target:** section F or E — no number is reserved
+- **Closest existing item** (pre-checks §2.3): A5 (capture on every channel),
+  F3 (bounded, provenance-aware compression depth), C4 (derived
+  representations follow the source); none requires the chain to be queryable
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a summarized or merged record whose origin could not
+  be traced, with the record id, the compression step and what the trace
+  returned. Overlaps the `docs/CONTEXT_PROVENANCE.md` roadmap entry; close
+  them together if the same measurement serves both
+- **Status:** open
+
+### C-2026-12-07-03 — restore consistent across derived stores, and not reinstating erased records
+
+- **Class** (tech-free, pre-checks §2.1): a recovery path returns the primary
+  store to an earlier point without returning derived representations to the
+  same point, or reinstates records that were deleted after that point under
+  an erasure request. The first leaves the system internally inconsistent; the
+  second silently resurrects suppressed content.
+- **Source:** VMG alignment (RB), `docs/VMG_ALIGNMENT.md`, 2026-12-07
+- **Target:** section I or H — no number is reserved
+- **Closest existing item** (pre-checks §2.3): I3 (restore verified by drill,
+  integrity check and row counts), H4 (migration backup and dry-run), I4 (soft
+  deletion with a recovery path), C4 (derived sync); I3 verifies that a copy
+  restores, not that the system restores to one consistent point, and nothing
+  constrains a restore against the deletion log
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a restore on a copy where the derived stores ended at
+  a different point than the primary, or where records deleted after the
+  recovery point came back, with counts and the deletion log diff
+- **Status:** open
+
+### C-2026-12-07-04 — deletion cascade with verified absence across all stores
+
+- **Class** (tech-free, pre-checks §2.1): deleting a record does not follow a
+  defined cascade across every store and derived representation, and absence
+  after deletion is assumed rather than verified, so fragments survive in an
+  index, a cache or a summary.
+- **Source:** VMG alignment (VF), `docs/VMG_ALIGNMENT.md`, 2026-12-07. This
+  entry absorbs the roadmap entry "G8: Forgetting cascade (GDPR right to be
+  forgotten — coordinated deletion across all stores)", which carried a
+  reserved checklist number against queue rule 1; the number is dropped and
+  the entry keeps this id
+- **Target:** section C or I — no number is reserved
+- **Closest existing item** (pre-checks §2.3): C4 (deletion reflected in all
+  derived representations, verified by set-difference), C1 (retention policy),
+  I4 (hard deletion only where required); C4 demands sync, not proof of
+  absence as an audit step with its own evidence
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
+- **Missing evidence:** a deletion on a copy followed by a search of every
+  store, index, cache and summary for the deleted content, with what was
+  found and where. The bounded-reconstruction half of VF stays out of scope
+  (§1, §2.4): it is established by attack, not by reading an architecture
+- **Status:** open
