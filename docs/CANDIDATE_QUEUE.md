@@ -304,9 +304,77 @@ lose their reserved numbers"). No candidate ids are assigned to them.
   derived representations, verified by set-difference), C1 (retention policy),
   I4 (hard deletion only where required); C4 demands sync, not proof of
   absence as an audit step with its own evidence
-- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 fail**
-- **Missing evidence:** a deletion on a copy followed by a search of every
-  store, index, cache and summary for the deleted content, with what was
-  found and where. The bounded-reconstruction half of VF stays out of scope
-  (§1, §2.4): it is established by attack, not by reading an architecture
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 pass · 2.4 pass · **2.5 pass as of
+  2026-12-10**
+- **Lineage (community candidate, §2.5):** reported and measured by the author
+  of memxray (`github.com/mac146/memxray`), 2026-12-10.
+  `langgraph-checkpoint-redis` 0.6.0 (latest release) with langgraph 1.3.1,
+  langgraph-checkpoint 4.3.2, redisvl 0.34.0, Redis 8.12.0. One thread of
+  10,050 checkpoints = 30,151 keys including writes, write-index sets and the
+  latest pointer. After `delete_thread()`: 150 keys remain — 50 checkpoints,
+  50 writes, 50 write-index sets — and the library's own `list()` still
+  returns 50 checkpoints for the deleted thread. Cause: the method finds the
+  thread's keys with a search capped at 10,000 results and deletes only what
+  the search returned; no error is raised. Public issue
+  `redis-developer/langgraph-redis#280`, opened 2026-12-06, open as of
+  2026-12-10; cap unchanged on the library's main branch as of 2026-12-08.
+  Reproduction: `bench/real/repro_delete_thread_10k.py` in the memxray repo,
+  about one minute. Detected by memxray MX-H007 and by `verify-deleted`,
+  which exits 1
+- **§2.3 re-checked on this lineage (2026-12-10):** C4 does **not** catch it.
+  The surviving checkpoints and writes are source records, not derived
+  representations, and the surviving write-index sets are consistent with
+  them, so C4's set-difference between source and derived ids comes back
+  empty while the thread is deleted and still served. The distinct property
+  is the reference point: absence is verified against the **deletion
+  request** — the ids that were asked to be removed — not against the
+  internal agreement of the layers. Second mechanism, verified with it: a
+  deletion that discovers its targets through a bounded query deletes only
+  what the bound returned and reports success
+- **Still open (not blocking):** the content-addressed half. `verify-deleted`
+  searches by id, so a summary or index that copied the text without the id
+  is not found; that is a different search problem and is not expected of one
+  tool. The bounded-reconstruction half of VF stays out of scope (§1, §2.4):
+  it is established by attack, not by reading an architecture
+- **Open questions before the item text is final:** is the 10,000 cap
+  configurable, and does either method page rather than take one capped
+  pass? The answer decides whether the verification clause reads "the
+  deletion path enumerates to completion" (a requirement) or "the cap is
+  raised above the largest set" (a setting). Asked 2026-12-10
+- **Status:** admitted, pending release — recorded in `CHANGELOG.md`
+  `[Unreleased]` per the practice that a numbered item is written to the
+  changelog first and lands in `STANDARD.md` only in the release commit.
+  It no longer fails a gate, so it does not stay here as a candidate
+  (queue rule 2)
+
+### C-2026-12-14-01 — empty retrieval result indistinguishable from an unreachable store
+
+- **Class** (tech-free, pre-checks §2.1): a retrieval surface returns success
+  with an empty result set when the store could not be reached at all, so the
+  assembly layer proceeds with no context as though memory legitimately held
+  nothing. The caller cannot distinguish "no matches" from "not asked".
+- **Source:** static audit of a third-party assistant framework, 2026-12-13
+  (§5 budget: first candidate from this source, limit 5)
+- **Target:** extension of I2, or section G — not decided; no number reserved
+- **Closest existing item** (pre-checks §2.3): I2 requires a graceful fallback
+  to carry a metric and an alert rather than a log line; this concerns the
+  shape of the signal returned to the caller, not its logging. G3 requires
+  honesty on empty results, but addresses filling an empty result with
+  irrelevant rows, not reporting an unreachable store as empty.
+- **Distinguished from R-2026-12-06-04** (rejected 2026-12-06, "nothing to
+  recall" signal): that proposal asserted emptiness of memory, which a store
+  cannot establish — "never stored" is indistinguishable from "not found", and
+  in the observed incident the data was present behind a closed gate. This
+  entry claims the opposite direction: not that the store is empty, but that a
+  failed access must not be reported as a successful empty one. If the owner
+  reads the two as one class, this entry moves to the rejection log under that
+  id rather than keeping its own.
+- **Gates:** 2.1 pass · 2.2 pass · 2.3 contested — see above · 2.4 pass ·
+  **2.5 fail**
+- **Missing evidence:** a measured incident rather than a code reading — the
+  request that returned an empty success, the store's record count at that
+  moment, and the assembled context produced from it, with timestamps. The
+  static instance that raised the class carries no counts: two read endpoints
+  import a module absent from the package, and the handler answers HTTP 200
+  with an empty collection and the import error inside the body.
 - **Status:** open
