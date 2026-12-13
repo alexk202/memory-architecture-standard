@@ -75,7 +75,10 @@ counter is untouched.*
   boundary guard is never constructed; each was found present by inspection
   before the default configuration was read. Recorded as an extension rather
   than a new "secure defaults" item, which fails §2.2 as general engineering
-  practice — see `docs/REJECTION_LOG.md` R-2026-12-14-02.
+  practice — see `docs/REJECTION_LOG.md` R-2026-12-14-02. The search form is
+  recorded as the third shape of pattern 12 in
+  `docs/patterns/TEST_EVIDENCE_PATTERNS.md` (trigger, reach and enablement),
+  alongside the unreachable trigger and the unreachable target.
 - Rejected from the same audit, with reasoning recorded in
   `docs/REJECTION_LOG.md`: R-2026-12-14-01 (endpoint reporting success with an
   error inside the payload — §1/§2.2, API correctness) and R-2026-12-14-02
