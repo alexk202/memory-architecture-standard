@@ -6,6 +6,32 @@ All notable changes to the Memory Architecture Quality Standard.
 
 ## [Unreleased]
 
+### Pending for the next minor release — auditor guidance for C9 (2026-12-28)
+
+- **`docs/AUDIT_GUIDE.md`, new section "Verifying C9"** — explanatory; the text
+  of C9 and its criticality do not change. Source: an external reading of C9
+  after the v1.12 release, checked against the item text. Approved for the next
+  minor release by the project owner; not in the guide until then. Text to land:
+
+  > - **The target set is the request, expanded.** A request to delete a thread,
+  >   a session or a user covers every record that belongs to it. The auditor
+  >   states how the request expands into records, stores and key families, and
+  >   searches for that set. Searching only for the identifier named in the
+  >   request misses the residue.
+  > - **"To completion" refers to the targets of this deletion**, not to a scan
+  >   of the whole store. Deleting in batches satisfies C9 when the batches
+  >   repeat until no target remains; a single bounded pass does not.
+  > - **"Still served" means any path** by which the record can reach retrieval,
+  >   a listing or the assembled context, not only the main search.
+  > - **Soft deletion.** A record marked as deleted that no such path returns is
+  >   not a C9 failure; whether keeping it is permitted is I4 and the declared
+  >   retention policy.
+  > - **The auditor does not run the deletion.** The verdict rests on reading
+  >   how the deletion path enumerates its targets. A copy of the store taken
+  >   after a deletion the project itself performed is additional evidence. If no
+  >   such copy exists, the report says so, and the verdict is labeled static
+  >   implementation evidence.
+
 ### Backlog (pending)
 
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
