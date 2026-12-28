@@ -336,16 +336,13 @@ lose their reserved numbers"). No candidate ids are assigned to them.
   is not found; that is a different search problem and is not expected of one
   tool. The bounded-reconstruction half of VF stays out of scope (§1, §2.4):
   it is established by attack, not by reading an architecture
-- **Open questions before the item text is final:** is the 10,000 cap
-  configurable, and does either method page rather than take one capped
-  pass? The answer decides whether the verification clause reads "the
-  deletion path enumerates to completion" (a requirement) or "the cap is
-  raised above the largest set" (a setting). Asked 2026-12-10
-- **Status:** admitted, pending release — recorded in `CHANGELOG.md`
-  `[Unreleased]` per the practice that a numbered item is written to the
-  changelog first and lands in `STANDARD.md` only in the release commit.
-  It no longer fails a gate, so it does not stay here as a candidate
-  (queue rule 2)
+- **Wording settled 2026-12-28 (owner decision):** the two questions put to
+  the tool's author on 2026-12-10 (is the cap configurable, does either method
+  page) were unanswered at release. The stricter reading was taken: the
+  deletion path enumerates its targets to completion. It does not depend on
+  any one library
+- **Status:** admitted — released in v1.12 as **C9** [CRIT]. The entry stays as
+  the record of its lineage; the id is not reused
 
 ### C-2026-12-14-01 — empty retrieval result indistinguishable from an unreachable store
 

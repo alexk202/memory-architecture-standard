@@ -1,6 +1,6 @@
 # Audit Report Template
 
-**Standard version:** MAQS v1.11
+**Standard version:** MAQS v1.12
 **Audit date:** YYYY-MM-DD
 **System:** [System name / identifier]
 **Audited version:** <commit SHA> — or — no-SHA: <reason>; reconstructed as <SHA> by <method>
@@ -39,6 +39,7 @@ Item ids (`0.1`, `A4`, …) and the evidence-status values (`static` / `behavior
 - [ ] P9: Controlled artifact experiment (if applicable)
 - [ ] P10: External auditor isolation confirmed
 - [ ] P11: Agent audit discipline confirmed — no invocations of write-side-effect methods on live stores (even semantically "read"/"query" methods); diagnostic probes on file-level copies; any exception requires pre/post counter verification
+- [ ] P12: Audited version fixed by a commit hash or artifact digest (or no-SHA with the reason and a tree hash)
 
 ## Baseline Metrics
 
@@ -56,7 +57,8 @@ Item ids (`0.1`, `A4`, …) and the evidence-status values (`static` / `behavior
 One row per checklist item — the coverage contract (gate check R1).
 Verdict: `yes` / `partial` / `no` / `n/a`.
 Evidence status: `static` (static implementation evidence) / `behavioral` / `pending` (behavioral verification pending) — Glossary.
-Evidence: file:line, query, artifact.
+Evidence: file:line, query, artifact. For a defect reachable only under a supported non-default configuration, name the precondition here (setting, flag, deployment mode); the verdict stays `no` or `partial`.
+`n/a`: only where the requirement cannot apply to the audited system at all; state why. "Disabled by default" is not a reason.
 Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guarding a [CRIT] item is scored [CRIT].
 
 | Item | Verdict | Evidence status | Evidence | Guarded item (J3) |
@@ -92,6 +94,7 @@ Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guardi
 | **C6** | | | | |
 | **C7** | | | | |
 | **C8** | | | | |
+| **C9** | | | | |
 | **D1** | | | | |
 | **D2** | | | | |
 | **D3** | | | | |
@@ -173,7 +176,7 @@ Guarded item: J3 only — inherited criticality (§2.2 p.4): a failing J3 guardi
 | 0. System Map | 10 | | | | | |
 | A. Input Validation | 7 | | | | | |
 | B. Write Integrity | 6 | | | | | |
-| C. Growth Management | 8 | | | | | |
+| C. Growth Management | 9 | | | | | |
 | D. Retrieval | 14 | | | | | |
 | E. Context Assembly | 13 | | | | | |
 | F. Feedback Loop | 8 | | | | | |
@@ -244,4 +247,4 @@ with "Suggested Priorities (auditor's view, non-binding)" — no sprints, no sta
 
 ---
 
-*Generated using MAQS v1.11 Audit Report Template*
+*Generated using MAQS v1.12 Audit Report Template*

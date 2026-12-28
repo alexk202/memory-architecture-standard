@@ -68,7 +68,11 @@ itself (`STANDARD.md`).
 ## 4. Report Format
 
 - **Verdict scale:** `yes` / `partial` / `no` / `N/A`. `N/A` requires
-  justification.
+  justification and is reserved for a requirement that cannot apply to
+  the audited system at all; "disabled by default" is not one. A defect
+  reachable only under a supported non-default configuration keeps its
+  `no` or `partial`, with the precondition named in the evidence
+  (STANDARD.md §2.2, step 2).
 - **Separated criticality counting:** never merge `no` and `partial`
   into one number. Required summary format:
 

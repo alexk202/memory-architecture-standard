@@ -3,6 +3,10 @@
 **Status:** non-normative. This document changes the status of no checklist
 item and admits nothing.
 **MAQS version mapped:** 1.11 (2026-12-06), 102 items.
+**Later change:** MAQS 1.12 admits C-2026-12-07-04 as item C9 on measured
+lineage, which closes the identifier-addressed half of the VF gap below
+(absence verified against the deletion request). The mapping itself has not
+been redone and stays pinned to 1.11.
 **Source:** Zehao Lin, Xixuan Hao, Renyu Fu, Shaobo Cui, Kai Chen, Chunyu Li,
 Zhiyu Li, Feiyu Xiong, *A Survey on Long-Term Memory Security in LLM Agents:
 Attacks, Defenses, and Governance Across the Memory Lifecycle*,

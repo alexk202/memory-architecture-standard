@@ -36,7 +36,7 @@ Supporting, non-normative: `docs/` (`ADMISSION_CRITERIA.md`, `AUDIT_GUIDE.md`, `
 
 ## Structure of STANDARD.md
 
-Glossary → reference loop model and its mapping to sections → how to conduct the audit (preparation steps P1–P11, conducting, fixes, diagnostic scripts) → Section 0 (system map) → Sections A–K → Audit Result Protocol.
+Glossary → reference loop model and its mapping to sections → how to conduct the audit (preparation steps P1–P12, conducting, fixes, diagnostic scripts) → Section 0 (system map) → Sections A–K → Audit Result Protocol.
 
 Item identifiers are the correct citation unit: section letter and number, such as `A2`, `D12`, `I13`. Sub-items carry a letter suffix, such as `0.5a`. Cite item identifiers, never line numbers.
 
@@ -48,7 +48,7 @@ Item identifiers are the correct citation unit: section letter and number, such 
 - A verdict based on reading code alone is labelled `static implementation evidence` and makes no claim about runtime behaviour.
 - `behavioral verification pending` means the behavioural check is defined but has not been run. Any later result names the tested version and setup and is not a general certification of the system.
 - Section 0 comes first. A verdict is issued only after the full map is complete.
-- Preparation steps P1–P11 are mandatory for live systems. Under P8, a run invalidated by environment precedence is VOID — neither a pass nor a failure of the audited system.
+- Preparation steps P1–P12 are mandatory for live systems. Under P8, a run invalidated by environment precedence is VOID — neither a pass nor a failure of the audited system.
 
 ## Limitations
 
