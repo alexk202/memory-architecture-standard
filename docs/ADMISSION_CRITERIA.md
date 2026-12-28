@@ -144,7 +144,7 @@ The standard had **74** items at v1.0, **93** at v1.6, **96** at
 v1.7, and stays at **96** at v1.8 (extension release: expansions
 only, no new numbered items), reaches **98** at v1.9 (two new
 retrieval items: D10, D11) and **99** at v1.10 (D12, bounded
-catch-up decay), unchanged at **99** at v1.10.1 (header version sync), and reaches **102** at v1.11 (three new items: D13, I17, D14).
+catch-up decay), unchanged at **99** at v1.10.1 (header version sync), and reaches **102** at v1.11 (three new items: D13, I17, D14) and **103** at v1.12 (C9, deletion verified against the request).
 Growth rate:
 
 | Release | Items | Δ | Source |
@@ -164,6 +164,7 @@ Growth rate:
 | v1.10 | 99 | +1 | D12 bounded catch-up decay |
 | v1.10.1 | 99 | 0 | standard header version sync, version-sync gate |
 | v1.11 | 102 | +3 | D13, I17, D14 |
+| v1.12 | 103 | +1 | C9 (community lineage); extensions to 0.3, 0.5a, I12; P12; `n/a` rule |
 
 **Guideline:** a single source (one system, one session, one corpus
 pass) should not contribute more than **5 new numbered items** per
@@ -232,6 +233,11 @@ preparation phase must update **all** affected files in **one
 atomic commit**. A partial merge is a B1-class defect: the same
 event recorded with divergent keys across documents.
 
+A version is declared once, in the repository it belongs to; a dependent
+repository references it instead of repeating it. The standard is primary:
+its version is the newest release heading in `CHANGELOG.md`, and every other
+mention in this repository is compared with that heading.
+
 ### Files to sync
 
 | File | Sync points |
@@ -242,6 +248,8 @@ event recorded with divergent keys across documents.
 | `CHANGELOG.md` | `[Unreleased]` section content; backlog updates (resolved/renumbered candidates) |
 | `docs/ADMISSION_CRITERIA.md` | Growth budget table (section 5) and its header sentence ("targets N at vX.Y") updated with the new release row |
 | `docs/QUICK_CHECK.md` | Standard version and item count in the header ("MAQS vX.Y · N of M items"); item count in "Next steps" |
+| `CITATION.cff` | Version (two places), `date-released`, item count in the abstract; the DOI in a separate commit after publication |
+| `AGENTS.md` | Preparation phase range ("P1–Pn") |
 | `examples/AUDIT_REPORT_TEMPLATE.md` | "Standard version" field; footer line; one verdict row per new item; protocol-table section counts |
 | `tests/audit_report/*_98.md` | Verdict row per new item and protocol-table section counts — these vectors track the working RU mirror, not a git tag |
 

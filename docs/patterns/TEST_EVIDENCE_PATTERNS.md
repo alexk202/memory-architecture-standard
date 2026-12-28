@@ -194,3 +194,51 @@ integration; the native knob is a candidate complement, not a replacement.
 
 Not a checklist item for 1.8; canonization via the usual pattern admission
 route if the Council adopts it.
+
+
+## 12. Three questions per control: trigger, reach and enablement (CANDIDATE — not canonized; logged 2026-12-10, third shape added 2026-12-14)
+
+**Supports:** 0.5a (a control able to fire).
+
+0.5a is one item, but instances of it arrive in three shapes, and an auditor who
+asks a single question finds only one of them.
+
+- **Unreachable trigger** — the control is correct and nothing runs it. A
+  declared TTL with no sweeper process; a scheduled cascade whose job was never
+  installed. The control would work if called.
+- **Unreachable target** — the control runs and cannot see part of its domain.
+  A record with no owner row, which a per-user erase and an idle sweep both
+  enumerate by owner and therefore never reach; an orphan outside every index
+  the control walks.
+- **Disabled by the shipped default** — the control is correct, something runs
+  it and its enumeration is complete, and the configuration the project ships
+  turns it off. A capability gate present and wired with its enable flag
+  defaulting to false; a scan over untrusted manifests whose call site is
+  guarded by a setting no shipped preset sets. Inspection of the code finds the
+  control; only the default configuration shows that it never fires.
+
+**Pattern:** for each control, record three answers — what invokes it, over
+which population it enumerates, and whether the shipped default leaves it on —
+then test each separately. A control passes only if something invokes it, its
+enumeration covers every record it claims, *and* it is enabled in the
+configuration the project ships. Verified the same way as any 0.5a instance: a
+negative fixture per shape (pattern 5), one with the trigger removed, one with
+a record placed outside the enumerated population, one asserting the shipped
+default leaves the control enabled.
+
+**Lineage:** observed independently by the author of memxray, 2026-12-10, who
+grouped two of his own rules as "the same shape" without the term: a declared
+expiry that nothing enforces (rows past their own expiry, still stored) and
+threads with no owner row that per-user erase and the idle sweep cannot reach.
+Two sites, two shapes, one class — which is the argument for recording it as a
+search form rather than as a second item.
+
+**Third shape, lineage (2026-12-14):** static audit of a third-party assistant
+framework, 2026-12-13. A capability gate and an injection scan over skill
+manifests were both present, wired and reachable, and both shipped disabled;
+the boundary guard of the same subsystem is never constructed. Each was first
+recorded as present on inspection, and only reading the shipped configuration
+showed that none of them can fire. Recorded here as the third shape of the same
+search rather than as a "secure defaults" item, which fails §2.2 as general
+engineering practice (`docs/REJECTION_LOG.md` R-2026-12-14-02); the
+corresponding wording extension to 0.5a is in `CHANGELOG.md` [Unreleased].

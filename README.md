@@ -2,9 +2,9 @@
 
 **A practical audit checklist for LLM-based systems with persistent memory.**
 
-[![Version](https://img.shields.io/badge/version-1.11-blue.svg)]()
+[![Version](https://img.shields.io/badge/version-1.12-blue.svg)]()
 [![License](https://img.shields.io/badge/license-CC--BY--SA--4.0-green.svg)]()
-[![Items](https://img.shields.io/badge/checklist-102_items-orange.svg)]()
+[![Items](https://img.shields.io/badge/checklist-103_items-orange.svg)]()
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24898208.svg)](https://doi.org/10.5281/zenodo.24898208)
 [![Gates](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml/badge.svg?branch=main)](https://github.com/alexk202/memory-architecture-standard/actions/workflows/gates.yml)
 
@@ -12,11 +12,17 @@
 
 ## What Is This?
 
-A 102-item audit checklist for any LLM-based assistant or agent that accumulates memory across sessions — dialog, episodic, semantic, vector, graph, or multimodal.
+A 103-item audit checklist for any LLM-based assistant or agent that accumulates memory across sessions — dialog, episodic, semantic, vector, graph, or multimodal.
 
 Covers the full memory loop: ingestion → storage → retrieval → context assembly → model → output → feedback.
 
 **Every item is backed by a real production incident.** This is not theory — it's distilled operational experience from running 12+ AI assistants with multi-layered memory architectures over multiple years.
+
+## Scope and Order of Use
+
+**Scope.** MAQS classifies defect classes of persistent-memory architecture and the evidence each one requires. It is an audit of design and code that does not start the system under audit: the auditor reads the code, the configuration and the declared policies; reads the evidence the project itself produces — test-run records, logs, backups, diagnostic output — wherever a requirement is about something the project is expected to have executed; and where a store exists, verifies against measurements taken on a copy of it. It therefore does not establish that a codebase works. Where the owner already runs the system, optional probes (Steps P9 and P11) can add behavioral evidence; a verdict reached without them is labeled static implementation evidence. A defect that only prolonged observation of a running deployment can reveal is a monitoring recommendation, not a checklist item ([ADMISSION_CRITERIA](docs/ADMISSION_CRITERIA.md) §2.4). Out of scope: performance and infrastructure-specific requirements, access-control policy, properties established by attack rather than by inspection, testing methodology, and the deeper project-specific investigation that each deployment's own requirements demand.
+
+**The checklist is a floor, not a ceiling.** Base classes left open make that deeper investigation harder, because the symptom of an unclosed base defect looks like a fault of the deployment: a thread reported deleted and still served sends an investigation into retrieval or into the model, not into the deletion path. Closing the base classes first is what makes the specialized search cheap.
 
 ## Who Is This For?
 
@@ -62,7 +68,7 @@ Each symptom maps to specific checklist items. See **Section K (Quick Diagnostic
 | **0. System Map** | Preparation: identify all stores, paths, keys, baselines | 10 |
 | **A. Input Validation** | What enters memory — and what shouldn't | 7 |
 | **B. Write Integrity** | Idempotency, deduplication, transactions | 6 |
-| **C. Growth Management** | Limits, retention, cache invalidation | 8 |
+| **C. Growth Management** | Limits, retention, cache invalidation, verified deletion | 9 |
 | **D. Retrieval** | Ranking, gating, embedding compatibility | 14 |
 | **E. Context Assembly** | Summarization, budgets, position awareness, artifact separation | 13 |
 | **F. Feedback Loop** | Anti-recursion, echo prevention, authority laundering | 8 |
@@ -71,7 +77,7 @@ Each symptom maps to specific checklist items. See **Section K (Quick Diagnostic
 | **I. Observability** | Monitoring, recovery, diagnostics, warning dedup, escalation | 17 |
 | **J. Change Management** | One change at a time, rollback, baselines | 6 |
 | **K. Quick Diagnostics** | Symptom → probable defect mapping | — |
-| | **Total** | **102** |
+| | **Total** | **103** |
 
 ## Criticality Levels
 
@@ -98,6 +104,7 @@ The standard includes a mandatory preparation phase for live systems (Section 2.
 5. **Green tests** before auditing
 6. **Isolate** tests from production
 7. **Check log sizes** — uncontrolled growth blocks the auditing agent
+8. **Fix the audited version** — a commit hash or artifact digest, before the first finding
 
 Post-audit: remediation via roadmap, one wave at a time, with commits and status updates after each.
 

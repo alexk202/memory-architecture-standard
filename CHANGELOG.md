@@ -6,29 +6,6 @@ All notable changes to the Memory Architecture Quality Standard.
 
 ## [Unreleased]
 
-### Added (documentation, 2026-12-07)
-
-- **docs/VMG_ALIGNMENT.md** — alignment and gap analysis against Verifiable
-  Memory Governance (VMG), the five-primitive framework of Lin et al.,
-  arXiv:2604.16548, pinned to version v6 (2026-11-23). Non-normative: it
-  admits nothing and changes the status of no item. Coverage is high on write
-  authorization and provenance capture; the findings are that no item requires
-  an authorization decision to be recorded, that lineage need not stay
-  resolvable through summarization and merge, that a restore is not required
-  to return primary and derived stores to one consistent point nor forbidden
-  from reinstating records erased after the recovery point, and that deletion
-  requires sync (C4) but not verified absence. Two halves of VMG are recorded
-  as out of scope rather than as gaps, per ADMISSION_CRITERIA §1: the
-  principal/ACL policy model, and bounded reconstruction after deletion, which
-  is established by attack and fails §2.4 as a checklist item.
-- Four candidates from that mapping entered `docs/CANDIDATE_QUEUE.md` as
-  C-2026-12-07-01…04. All four fail §2.5 — a framework in the literature is
-  not a measured incident — and stay queued until an incident with
-  measurements appears.
-- The roadmap entry "G8: Forgetting cascade" moved into the queue as
-  C-2026-12-07-04 and lost its reserved checklist number (queue rule 1: no
-  number before admission; one class, one key).
-
 ### Backlog (pending)
 
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
@@ -64,9 +41,200 @@ All notable changes to the Memory Architecture Quality Standard.
   four drift findings in the v1.11 release — an evaluator page derived from
   SPEC v0.3, a mapping-doc heading, a dead version pin in the GitHub action,
   and a harness promise pinned to an already-released version — had one cause:
-  a version claim outside any gate's scope. Each repository declares each
-  version once and checks every other mention against it; no cross-repo access
-  required. Targeted at the next minor release.
+  a version claim outside any gate's scope. A version is declared once in the
+  repository it belongs to; a dependent repository does not repeat it but
+  references it, and the local gate compares mentions against that reference,
+  never against another repository. The standard is primary: MAQS-Way carries
+  the MAQS version only as `maqs_core_reference`, and the evidence repository
+  carries no independent claim about it beyond the sync journal and one header
+  the other files point at. Moving a reference is a release act under
+  `docs/core-reference-policy.md`, not something a gate establishes.
+  **Tooling, not a candidate:** the four drifts are measured and the class is
+  real, but a version claim ageing inside a repository is documentation
+  hygiene, not a defect of memory architecture — it fails §2.2 and is excluded
+  by §1. The rule belongs in §9 (release sync) and in the gates; it must not be
+  proposed as a numbered item. The §9 line shipped in
+  v1.12; the gate work remains, as a separate tooling commit. Known places the
+  gate does not read: per-section counts in the README, the template and the
+  Russian mirror, the growth table in ADMISSION_CRITERIA §5, and the P1–Pn range
+- Wording pass, no number: I1 ("monitoring is operational") and C6 ("are
+  monitored") assert a runtime property an auditor cannot establish; restate
+  them as what is wired and what evidence of firing exists
+- Report gate: a soft check for an `n/a` verdict with no stated reason. The
+  rule itself (v1.12) is a judgment the gate cannot make; an empty reason it
+  can see
+
+## [1.12] - 2026-12-28
+
+*103 items (was 102). One new numbered item, three extensions, one protocol
+amendment, one preparation step, one glossary term and an explicit scope
+statement. The item from the community source is its first of 5 permitted
+(ADMISSION_CRITERIA §5). Attribution: review and approval by the project
+owner.*
+
+### Added
+
+- **C9 Deletion verified against the request** [CRIT] (section C 8 → 9):
+  absence after deletion is verified against the identifiers that were asked to
+  be removed, not against the internal agreement of the layers, and the
+  deletion path enumerates its targets to completion. C4 does not catch the
+  defect: the residue is consistent across source and derived representations,
+  so the set-difference is empty while the record is still served. Lineage,
+  reported and measured by the author of memxray (`github.com/mac146/memxray`):
+  `langgraph-checkpoint-redis` 0.6.0 with Redis 8.12.0 — after
+  `delete_thread()` on a thread of 10,050 checkpoints, 150 keys remained and
+  `list()` still returned 50 checkpoints for the deleted thread; cause, a key
+  search capped at 10,000 results; public issue
+  `redis-developer/langgraph-redis#280`, with a reproduction script in the
+  memxray repository. Full record: `docs/CANDIDATE_QUEUE.md`, C-2026-12-07-04.
+
+- **Step P12 — the audited version is fixed** (Preparation Phase, not a
+  numbered item): a commit hash or artifact digest is recorded before the
+  audit begins. The report gate (R5) already requires the identifier, or an
+  explicit no-SHA statement, in the report header; the standard itself did not
+  ask for it. Lineage: an audit of 2026-12-13 ran against an archive with no
+  repository metadata, the upstream commit was identified only afterwards, and
+  one item (J1) had been scored against an artifact of the snapshot rather than
+  a property of the project.
+
+### Changed
+
+- **§2.2 marking rules — a defect reachable only under a supported non-default
+  configuration keeps its verdict**, with the precondition named in the
+  evidence; `n/a` is prohibited wherever the mechanism exists and is defective.
+  `docs/AUDIT_GUIDE.md` and the report template carry the same rule. Lineage:
+  in the 2026-12-13 audit eight verdicts were withdrawn because the subsystem
+  is disabled by default; on review three (B5, D8, 0.5) were restored, the
+  `n/a` count fell from 17 to 14, and the [CRIT] count moved 44 → 36 → 39 on
+  unchanged evidence.
+
+- **I12 extended — a declared memory layer narrows the permitted reaction to
+  halt.** I12 accepted flagged degradation as a sufficient reaction; for a
+  memory layer it is not. The startup requirement of §2.4 now has an item to be
+  scored against.
+
+  **Lineage.** Primary — the case existing items miss: a Telegram assistant,
+  2025-11-11, whose conceptual-memory layer failed to initialize (`could not
+  find MARK`); the handler logged "conceptual cache unavailable, running
+  without conceptual enrichment" on every message, the process started at
+  18:21:07 and answered 6 API requests until a restart at 23:34:06, while
+  17,836 records in `conceptual_nodes` took no part in context assembly and
+  the answers looked normal from outside. Visibility was present, degradation
+  was flagged, I12 as stated is satisfied, and the layer was gone.
+  (`enhanced_memory_manager.log:131-132,141,153-154`; the bot's
+  entry module, lines 137-153;
+  `handlers/message_handlers.py:120-126`; corpus record MB-2026-89094.)
+
+  **Supporting** — the case existing items partly catch: a Telegram assistant,
+  2026-08-21 to 2026-08-31, where `VectorMemory` and `TemporalMemory` both
+  failed to construct (unexpected keyword argument `db_pool`) and were set to
+  null, after which the startup log reported "Enhanced MemoryManager
+  initialized with VectorMemory, TemporalMemory, SemanticMemory". The process
+  ran for 10 days, handled 197 updates, and its memory worker reported 406
+  tasks with 0 errors. On a copy of the store taken at the end of that run:
+  4,467 rows in `vector_embeddings` and 4,636 in `temporal_memories` were
+  unreachable, 560 new records were written to `memories` during the window,
+  and both absent stores received none — their latest `created_at` frozen at
+  2026-07-14. The false success report is already an I10 failure and the
+  absence of escalation is already I12; what neither covers is that the
+  process started at all. (`memory_core/memory_manager.py:203-230`;
+  `claude_enhanced.py:1586-1587`; corpus record MB-2026-6561.)
+
+  **Third case, from an external audit (2026-12-13).** The audited framework
+  resolves its memory backend inside a broad exception handler, logs a warning
+  and returns no backend, so a misconfiguration starts the system with memory
+  silently absent. It had to be recorded against 0.5a as a clarification
+  because no item covered it: §2.4 of the standard requires startup to refuse,
+  but it is methodology prose, and a violation had no item to be scored
+  against. I12 is now that item. Two internal cases and one external, in three
+  unrelated systems.
+
+  **Corroboration, not lineage:** two further starts of another assistant with
+  the same layer uninitialized (2026-08-03, 2026-09-25, corrupt pickle blobs).
+  A parallel reader was serving concepts from the same database throughout, so
+  the layer's records did not become wholly unreachable; the class is shown,
+  the measurement is not clean.
+
+  **Not re-proposed as a new item.** The false success report is I10
+  ("success on unperformed work", escalated as a B5-class failure); the
+  missing escalation is I12 as already written. Only the adequacy of flagged
+  degradation for a memory layer was uncovered, which is a narrowing of an
+  existing clause.
+
+- **0.3 — extension**: write/read key divergence includes
+  divergence between two writers of the same structure. A migration path that
+  recreates a derived index with a column set other than the one the
+  steady-state write path and the query contract assume is the same defect
+  class as a reader keyed differently from its writer, and is verified the same
+  way — by comparing the keys each path uses, not by confirming that the
+  migration ran. Lineage: a search-index migration recreates the index with an
+  extra leading column, so the ranking weights apply one column off, record
+  identifiers become matchable text in the index, and rows written by the
+  migration are keyed differently from rows written in steady state; fresh
+  installations are unaffected and only upgraded stores carry it, which is why
+  neither a schema review nor a fresh-install test shows it.
+
+- **0.5a — extension**: "able to fire" includes "enabled
+  in the configuration the project ships". A control that is present, wired and
+  reachable, but disabled by the shipped default, cannot fire and is evidence
+  of nothing. Lineage: in the audited framework the capability gate and the
+  injection scan over skill manifests are both shipped disabled and the
+  boundary guard is never constructed; each was found present by inspection
+  before the default configuration was read. Recorded as an extension rather
+  than a new "secure defaults" item, which fails §2.2 as general engineering
+  practice — see `docs/REJECTION_LOG.md` R-2026-12-14-02. The search form is
+  recorded as the third shape of pattern 12 in
+  `docs/patterns/TEST_EVIDENCE_PATTERNS.md` (trigger, reach and enablement),
+  alongside the unreachable trigger and the unreachable target.
+
+- **Glossary — "Copy (of a store)"** defined: the term is used by several
+  verification clauses and by P11, and a read-only connection or a replica does
+  not satisfy it.
+
+- **Scope and order of use stated explicitly** in `STANDARD.md`, its Russian
+  mirror and `README.md`: what the audit reads, what it does not establish, and
+  that the checklist is a floor, not a ceiling. Checked against all 102 items
+  of v1.11 before release; no item contradicts it, and two loose wordings (I1,
+  C6) are in the backlog.
+
+- **Release sync (ADMISSION_CRITERIA §9)**: a version is declared once, in the
+  repository it belongs to; `CITATION.cff` and `AGENTS.md` added to the list of
+  files to sync. The supplementary-recommendations note no longer repeats the
+  item count (it still said 98).
+
+### Added (documentation)
+
+- **docs/VMG_ALIGNMENT.md** — alignment and gap analysis against Verifiable
+  Memory Governance (VMG), the five-primitive framework of Lin et al.,
+  arXiv:2604.16548, pinned to version v6 (2026-11-23). Non-normative: it
+  admits nothing and changes the status of no item. Coverage is high on write
+  authorization and provenance capture; the findings are that no item requires
+  an authorization decision to be recorded, that lineage need not stay
+  resolvable through summarization and merge, that a restore is not required
+  to return primary and derived stores to one consistent point nor forbidden
+  from reinstating records erased after the recovery point, and that deletion
+  requires sync (C4) but not verified absence. Two halves of VMG are recorded
+  as out of scope rather than as gaps, per ADMISSION_CRITERIA §1: the
+  principal/ACL policy model, and bounded reconstruction after deletion, which
+  is established by attack and fails §2.4 as a checklist item.
+- Four candidates from that mapping entered `docs/CANDIDATE_QUEUE.md` as
+  C-2026-12-07-01…04. All four fail §2.5 — a framework in the literature is
+  not a measured incident — and stay queued until an incident with
+  measurements appears (C-2026-12-07-04 did so on 2026-12-10 and is C9 above).
+- The roadmap entry "G8: Forgetting cascade" moved into the queue as
+  C-2026-12-07-04 and lost its reserved checklist number (queue rule 1: no
+  number before admission; one class, one key).
+- **Pattern 12** in `docs/patterns/TEST_EVIDENCE_PATTERNS.md` (candidate): the
+  questions to ask of every control under 0.5a — trigger, reach, enablement.
+- Rejected from the same audit, with reasoning recorded in
+  `docs/REJECTION_LOG.md`: R-2026-12-14-01 (endpoint reporting success with an
+  error inside the payload — §1/§2.2, API correctness) and R-2026-12-14-02
+  (secure defaults as its own item). One candidate entered
+  `docs/CANDIDATE_QUEUE.md` as C-2026-12-14-01 (empty retrieval result
+  indistinguishable from an unreachable store); it fails §2.5 — a static code
+  reading is not a measured incident — and its §2.3 standing against
+  R-2026-12-06-04 is recorded there for the owner to settle.
+
 
 ## [1.11] - 2026-12-06
 

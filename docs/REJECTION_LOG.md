@@ -45,3 +45,25 @@ behind a plausible explanation. A confident false negative is worse than
 silence (G3 holds the honest form). Supersedes the backlog entry of 2026-12-05 that recorded the same subject as
 awaiting a measurement: the 2026-12-06 decision closes it on reasoning, so it
 is not a queue entry and no candidate id is assigned to it.
+
+### R-2026-12-14-01 — endpoint reporting success with an error inside the payload
+
+Static audit of a third-party assistant framework, 2026-12-13. Two read
+endpoints import a module absent from the package; the handler catches the
+import error and answers HTTP 200 with an empty collection and the error text
+inside the body, so a client checking the status code sees a healthy, empty
+resource. §1 and §2.2: API correctness and error handling, not memory
+architecture. The memory-architecture half of the same observation — a failed
+access reported as a successful empty result — is queued separately as
+C-2026-12-14-01; this entry closes the endpoint-correctness framing so it is
+not re-proposed under it.
+
+### R-2026-12-14-02 — secure defaults as a checklist item
+
+Static audit of a third-party assistant framework, 2026-12-13. Controls that
+keep untrusted content out of memory and out of the privileged prompt were
+shipped disabled by the configuration the project ships. §2.2: shipping a
+control disabled is general engineering practice and is not specific to memory
+architecture. The memory-specific half is covered by 0.5a read at its stated
+scope, and is recorded as a wording extension to that item in `CHANGELOG.md`
+[Unreleased] rather than as a new number.
