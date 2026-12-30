@@ -49,6 +49,26 @@ All notable changes to the Memory Architecture Quality Standard.
   being published and asked that the default be stated. Code references and
   reproduction details from the private report are not published here.
 
+### In progress — semantic equivalence of the Russian mirror (2026-12-30)
+
+- **Baseline review of `translations/STANDARD_RU.md`** against `STANDARD.md`,
+  condition by condition. The version gate compares item counts, versions and
+  dates; it does not read meaning, and release reviews so far have covered only
+  the sections a release changed. For each item the reviewer lists the
+  conditions as pairs (English, Russian) and marks each one as same, missing,
+  added or distorted. All 103 items once, then only the changed items at each
+  release. The English text is the reference; no requirement changes, only the
+  translation is corrected. Corrections ship in the next minor release.
+- **Not a gate.** The verdict of a language model on meaning is not
+  reproducible and cannot block a release; it is evidence for the owner. A
+  similarity score is not used: it barely separates a sentence from its
+  negation.
+- **Mechanical part, separate tooling commit:** the gate can compare per item
+  the criticality marker, references to other items, numbers and code
+  fragments, with number formats normalized ("7,000" and "7000"). A trial run
+  on 2026-12-30 over all 103 items found no difference of substance in these
+  four.
+
 ### Backlog (pending)
 
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
