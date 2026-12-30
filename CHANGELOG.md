@@ -49,25 +49,54 @@ All notable changes to the Memory Architecture Quality Standard.
   being published and asked that the default be stated. Code references and
   reproduction details from the private report are not published here.
 
-### In progress — semantic equivalence of the Russian mirror (2026-12-30)
+### Pending for the next minor release — corrections to the Russian mirror (2026-12-30)
 
-- **Baseline review of `translations/STANDARD_RU.md`** against `STANDARD.md`,
-  condition by condition. The version gate compares item counts, versions and
-  dates; it does not read meaning, and release reviews so far have covered only
-  the sections a release changed. For each item the reviewer lists the
-  conditions as pairs (English, Russian) and marks each one as same, missing,
-  added or distorted. All 103 items once, then only the changed items at each
-  release. The English text is the reference; no requirement changes, only the
-  translation is corrected. Corrections ship in the next minor release.
-- **Not a gate.** The verdict of a language model on meaning is not
-  reproducible and cannot block a release; it is evidence for the owner. A
-  similarity score is not used: it barely separates a sentence from its
-  negation.
+- **Baseline review of `translations/STANDARD_RU.md` done**: all 103 items, the
+  introduction, the preparation steps, section K and the result protocol were
+  read against `STANDARD.md`. The version gate compares item counts, versions
+  and dates; it does not read meaning. No criticality marker, item reference or
+  verdict rule differs. 24 corrections in 17 places follow; the English text is
+  the reference and no requirement changes. Each replacement occurs exactly
+  once in the named place. Checked by a
+  second reader, whose six objections are resolved in the table. Not applied
+  yet; to be applied in the release commit.
+
+| Place | Kind | Now | To be |
+|---|---|---|---|
+| Glossary: Store | distorted | RAM-кэш, граф | RAM-кэш, графовая БД |
+| П8 | distorted | на первом вызове вывода ошибкой | на первом обращении к модели (инференс) ошибкой |
+| 0.5a | distorted | управление должно быть способно сработать | механизм должен быть способен сработать |
+| 0.5a | distorted | Вызываемое, но неисполнимое управление ( | Вызываемый механизм с невыполнимым условием ( |
+| 0.5a | distorted | защитное управление, которое присутствует, подключено и достижимо, но отключено в поставке | защитный механизм, который присутствует, подключён и достижим, но отключён в поставке |
+| 0.8 | number | 9,848 | 9 848 |
+| A1 | distorted | Извлечение идентификации различает | Извлечение сведений о личности различает |
+| A4 | distorted | Извлечение смысла не совпадает с извлечением по форме: | Извлечение смысла не смешивает форму со смыслом: |
+| A6 | distorted | получают понижающий вес | получают пониженный вес |
+| B5 | format | «тихий return False» | тихий `return False` |
+| C6 | distorted | аномалии (кратный рост за одну операцию) алертятся | аномалии (рост на порядок за одну операцию) вызывают алерт |
+| C8 | number | 20,728 | 20 728 |
+| C8 | missing | но не сработали ни разу. | но не сработали ни разу на всём корпусе. |
+| E4 | typo | через без-потерьную/валидированную альтернативу | через альтернативу без потерь либо валидированную |
+| H5 | distorted | продакшн-пути как дефолты в тестовых фабриках — нарушение | продакшн-пути как значения по умолчанию в тестах — нарушение |
+| I10 | missing | агрегируется со счётчиком; | агрегируется со счётчиком, а не выводится каждый раз отдельно; |
+| I13 | missing | так и встроенные в путь (`bot<id>:AA...`) | так и встроенные в путь запроса (`bot<id>:AA...`) |
+| I13 | typo | пошточные исправления | точечные исправления |
+| I13 | distorted | редактирование на уровне обработчика — единый механизм, их покрывающий | вымарывание секретов на уровне обработчика — единый механизм, который их покрывает |
+| I13 | distorted | Маскировщик/редактор применяется | Маскирование или вымарывание применяется |
+| I15 | missing | Диагностика с учётом слоя: должна идентифицировать слой памяти (персистентные хранилища, контекст сессии, транзиентное состояние) до интерпретации ответа. Дословный | Диагностика с учётом слоя: диагностика памяти должна определить, к какому слою обращён запрос (персистентные хранилища, контекст сессии, транзиентное состояние), до интерпретации ответа. Ожидаемое качество ответа зависит от слоя: дословный |
+| I15 | missing | не доказательство деградации. Идентификация | не доказательство деградации; точный ответ из персистентного слоя — не доказательство противоречия. Идентификация |
+| I16 | typo | сам являющаяся записью в диагностируемую память | сам является записью в диагностируемую память |
+| SUPP-EXT-01 | missing | (прокси-вызовы, динамические импорты, дубли). | (прокси-вызовы, динамические импорты, дублированная логика) — класс ошибок, невидимый при построчной проверке. |
+
+- **Procedure from now on:** at each release the changed items are read the same
+  way, condition by condition, by the author of the translation and by a second
+  reader. This is not a gate: the verdict of a language model on meaning is not
+  reproducible and cannot block a release. A similarity score is not used; it
+  barely separates a sentence from its negation.
 - **Mechanical part, separate tooling commit:** the gate can compare per item
   the criticality marker, references to other items, numbers and code
   fragments, with number formats normalized ("7,000" and "7000"). A trial run
-  on 2026-12-30 over all 103 items found no difference of substance in these
-  four.
+  over all 103 items found no difference of substance in these four.
 
 ### Backlog (pending)
 
