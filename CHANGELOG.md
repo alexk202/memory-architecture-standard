@@ -100,26 +100,9 @@ All notable changes to the Memory Architecture Quality Standard.
 ### Required for the next minor release — translation change guard (2026-12-30)
 
 - **Owner decision: the next minor release does not ship without it.** A gate
-  that keeps the Russian mirror from silently falling behind. It does not judge
-  meaning; it guarantees that no changed text goes unread.
-- **How it works.** A file in the repository holds, for every unit of text, a
-  fingerprint of the English and of the Russian version as they stood at the
-  last review. A unit is one checklist item, or one block outside the items
-  (scope, glossary row, preparation step, marking rule, section K, verdict
-  rules). The gate is red and names the unit when either fingerprint differs
-  from the recorded one, or when a unit exists in one language only.
-- **How it turns green.** The pair is read by the author of the translation and
-  by a second reader, and the fingerprints of the units that were read are
-  updated by name. There is no "update all" option: it would turn the guard
-  into a formality.
-- **Same gate, second check:** criticality marker, item references, numbers and
-  code fragments are equal per item, with number formats normalized.
-- **Test vectors, required with the gate:** English changed and Russian not;
-  Russian changed and English not; unit missing in one language; marker
-  differs; number format differs only (must stay green).
-- **Order.** Tooling lands in its own commit. The first fingerprints are taken
-  after the 24 corrections above are applied, so that the baseline is the
-  corrected text. Then the gate is added to CI and to ADMISSION_CRITERIA §9.
+  that turns red when the English or the Russian text of the standard changed
+  and the pair has not been read again. It does not judge meaning; it
+  guarantees that no changed text goes unread. Tooling, separate commit.
 
 ### Backlog (pending)
 
