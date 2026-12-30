@@ -32,6 +32,23 @@ All notable changes to the Memory Architecture Quality Standard.
   >   such copy exists, the report says so, and the verdict is labeled static
   >   implementation evidence.
 
+### Recorded for the next minor release — external case for the §2.2 marking rule (2026-12-30)
+
+- **Corroboration, not a rule change.** The v1.12 rule (a defect reachable only
+  under a supported non-default configuration keeps its verdict, with the
+  precondition named) now has an external case confirmed by the audited
+  project. GBrain (`garrytan/gbrain`): text extracted from images skips the
+  checks applied to other content on import. Precondition: image import is off
+  by default and has to be turned on by the owner. The project read the code,
+  confirmed the behavior and does not consider it a security issue, on the
+  ground that third-party text is information for an agent and never an order.
+  The two positions do not conflict: whether something is a vulnerability is
+  the project's threat model; whether the check covers the path is the audit
+  verdict.
+- Reported privately; the project agreed on 2026-12-30 to this description
+  being published and asked that the default be stated. Code references and
+  reproduction details from the private report are not published here.
+
 ### Backlog (pending)
 
 - Backlog-only (not scheduled for 1.9): evidence linter for file:line
